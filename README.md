@@ -109,19 +109,17 @@ Each processed enquiry is stored as a row with the following fields:
 
 ## Screenshots
 
-Screenshots of the workflow and its outputs can be added here to show the prototype in action.
+The following screenshots document the project workflow and its execution outputs.
 
-Suggested screenshots:
-- **Workflow overview:** Full n8n workflow showing the connected nodes.
-- **Form submission:** The customer enquiry form with sample data (use fictional data).
-- **AI analysis / Code output:** Structured output showing the four extracted fields.
-- **Google Sheets result:** A sample row containing the customer details and AI analysis.
-- **Gmail notification:** The resulting sales notification email.
-
-<!-- Add screenshots to a screenshots/ folder in this repository, then insert them below.
-Example:
-![n8n workflow overview](screenshots/workflow-overview.png)
--->
+| Screenshot | Preview |
+|---|---|
+| 01 | ![Screenshot 01](screenshots/01-workflow-overview.png) |
+| 02 | ![Screenshot 02](screenshots/02-customer-enquiry-form.png) |
+| 03 | ![Screenshot 03](screenshots/03-ai-lead-analysis.png) |
+| 04 | ![Screenshot 04](screenshots/04-structured-data-output.png) |
+| 05 | ![Screenshot 05](screenshots/05-google-sheets-results.png) |
+| 06 | ![Screenshot 06](screenshots/06-gmail-notification.png) |
+| 07 | ![Screenshot 07](screenshots/07-additional-output.png) |
 
 ## Setup Instructions
 

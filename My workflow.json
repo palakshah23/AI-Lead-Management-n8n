@@ -1,0 +1,347 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Customer Enquiry Form",
+        "formDescription": "Tell us what your business needs. Our sales team will review your enquiry and contact you shortly.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product / Service Required",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Enquiry Details",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "ec1156b8-8b92-410f-ac82-fdc43769e0f2",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "d3760867-d31f-4d80-8a2c-bbb20fc7885f"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI sales assistant.\n\nAnalyze this customer enquiry:\n\nCustomer Name: {{ $json['Full Name'] }}\nEmail: {{ $json['Email Address'] }}\nCompany: {{ $json['Company Name'] }}\nProduct: {{ $json['Product / Service Required'] }}\nEnquiry: {{ $json['Enquiry Details'] }}\n\nReturn:\n1. Lead Priority: High, Medium, or Low.\n2. Enquiry Category.\n3. Customer Requirement.\n4. Recommended Next Action.",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "id": "2bd42c40-1a9c-4c6c-9fcb-603a838b7888",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "bb74ae41-6b09-4809-bbf0-408c54f288be",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        304,
+        224
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bipBZAlb7h5D9Cb4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1sJ22vC-qdUet_xLSHojqvRARvzUrQr-OU3OfPFpXWso",
+          "mode": "list",
+          "cachedResultName": "AI Lead Management System",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sJ22vC-qdUet_xLSHojqvRARvzUrQr-OU3OfPFpXWso/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sJ22vC-qdUet_xLSHojqvRARvzUrQr-OU3OfPFpXWso/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer Name": "={{ $('On form submission').item.json['Full Name'] }}",
+            "Email": "={{ $('On form submission').item.json['Email Address'] }}",
+            "Product/Service": "={{ $('On form submission').item.json['Product / Service Required'] }}",
+            "Enquiry Details": "={{ $('On form submission').item.json['Enquiry Details'] }}",
+            "Company Name": "={{ $('On form submission').item.json['Company Name'] }}",
+            "Date Received": "={{ $('On form submission').item.json.submittedAt }}",
+            "Lead Priority": "={{ $('Code in JavaScript').item.json.leadPriority }}",
+            "Enquiry Category ": "={{ $('Code in JavaScript').item.json.enquiryCategory }}",
+            "Recommended Next Action": "={{ $('Code in JavaScript').item.json.recommendedNextAction }}",
+            "Customer Requirement": "={{ $('Code in JavaScript').item.json.customerRequirement }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Product/Service",
+              "displayName": "Product/Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enquiry Details",
+              "displayName": "Enquiry Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Priority",
+              "displayName": "Lead Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enquiry Category ",
+              "displayName": "Enquiry Category ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer Requirement",
+              "displayName": "Customer Requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recommended Next Action",
+              "displayName": "Recommended Next Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date Received",
+              "displayName": "Date Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        0
+      ],
+      "id": "1673397b-17cd-4cb2-890a-fb749c9cd2e2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "DaUWPs1yZcnNoMdd",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst text = $json.text || \"\";\n\nfunction extractSection(title) {\n  const regex = new RegExp(\n    \"\\\\d+\\\\.\\\\s*\\\\*\\\\*\" + title +\n    \":\\\\*\\\\*\\\\s*([\\\\s\\\\S]*?)(?=\\\\n\\\\s*\\\\d+\\\\.\\\\s*\\\\*\\\\*|$)\",\n    \"i\"\n  );\n\n  const match = text.match(regex);\n  return match ? match[1].trim() : \"\";\n}\n\nfunction clean(value) {\n  return value\n    .replace(/\\*\\*/g, \"\")\n    .replace(/\\*/g, \"\")\n    .replace(/\\\\n/g, \" \")\n    .replace(/\\s+/g, \" \")\n    .trim();\n}\n\nconst priorityText = clean(extractSection(\"Lead Priority\"));\nconst priorityMatch = priorityText.match(/\\b(High|Medium|Low)\\b/i);\n\nreturn {\n  json: {\n    leadPriority: priorityMatch\n      ? priorityMatch[1]\n      : \"Not identified\",\n\n    enquiryCategory: clean(extractSection(\"Enquiry Category\")),\n\n    customerRequirement: clean(extractSection(\"Customer Requirement\")),\n\n    recommendedNextAction: clean(extractSection(\"Recommended Next Action\"))\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "ef43a9bf-24d0-4e8c-80c5-b2c6c26ca6d3",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "23palakshah@gmail.com",
+        "subject": "=New {{ $('Code in JavaScript').item.json.leadPriority }} Priority Lead – {{ $('On form submission').item.json['Company Name'] }}",
+        "message": "= <h2>New Customer Enquiry Received</h2>  <p><strong>Customer Name:</strong> {{ $('On form submission').item.json['Full Name'] }}</p> <p><strong>Email:</strong> {{ $('On form submission').item.json['Email Address'] }}</p> <p><strong>Company:</strong> {{ $('On form submission').item.json['Company Name'] }}</p> <p><strong>Product/Service:</strong> {{ $('On form submission').item.json['Product / Service Required'] }}</p>  <hr>  <h3>Customer Enquiry</h3> <p>{{ $('On form submission').item.json['Enquiry Details'] }}</p>  <hr>  <h3>AI Lead Analysis</h3> <p><strong>Priority:</strong> {{ $('Code in JavaScript').item.json.leadPriority }}</p> <p><strong>Category:</strong> {{ $('Code in JavaScript').item.json.enquiryCategory }}</p> <p><strong>Requirement:</strong> {{ $('Code in JavaScript').item.json.customerRequirement }}</p> <p><strong>Recommended Next Action:</strong> {{ $('Code in JavaScript').item.json.recommendedNextAction }}</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "f860080b-688d-475a-8c06-86c7a741c257",
+      "name": "Send a message",
+      "webhookId": "be2e711a-1f42-4cfe-bae4-c02e8d01d924",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ynRFBZOo0cv0hj1Z",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b0a7f096-0af0-42dc-afb8-f51318d9d849",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b0f9cf5ae7b922e59ede596a7ee26cfd4895636d69b0d3c07ae41265a44c6066"
+  },
+  "nodeGroups": [],
+  "id": "zVVlUWtiGbK9cyIk",
+  "tags": []
+}
